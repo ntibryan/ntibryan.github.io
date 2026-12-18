@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ntibryan.github.io/sitemap.xml
