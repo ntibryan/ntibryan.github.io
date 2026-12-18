@@ -1,112 +1,16 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>360° Virtual Tours for Istanbul Hotels & Apartments | Melnti Studio</title><meta name="description" content="Explore a 13-stop 360° villa tour from the front entrance to the waterfront terrace. Melnti Studio builds interactive virtual tours for Istanbul hotels, student residences and rental properties."><link rel="canonical" href="https://ntibryan.github.io/tour.html">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>360° property tour integration for hotels and villas | Melnti Studio</title>
+<meta name="description" content="Explore Villa Passage in St Barthélemy through Matterport Gallery. See how Melnti Studio adds virtual tours and direct enquiries to property websites.">
+<link rel="canonical" href="https://ntibryan.github.io/tour.html">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2ea;color:#262219;font:17px/1.5 Arial}main{height:86svh;min-height:490px;position:relative;background:#261d17;color:white;overflow:hidden}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,nav,article,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header,nav{position:absolute;inset:0 0 auto;padding:30px 4% 90px;background:linear-gradient(#130c07b8,transparent);pointer-events:none}nav{inset:auto 0 0;padding:90px 4% 28px;background:linear-gradient(transparent,#100904da);align-items:end}small{font:600 11px monospace;letter-spacing:.14em;text-transform:uppercase}h1,h2{font:normal clamp(32px,4vw,76px)/1.06 Georgia;letter-spacing:-.055em;margin:9px 0}h2{font-style:italic}button,a{font:600 14px Arial;color:white;text-decoration:none;padding:13px 18px;border:1px solid #fff7;border-radius:50px;background:#221b16ab;backdrop-filter:blur(12px);pointer-events:auto;cursor:pointer}button:hover,button[aria-pressed=true],a:hover{background:#fff7e7;color:#312011}.row button{min-width:44px;padding:12px}article{padding:4% 6%}article div{max-width:720px}article a{background:#272015}#point{position:absolute;top:51%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #fff3}#bearing{display:inline-block;color:#ffd7a2}#heading{font:12px monospace}#rooms{margin-top:18px}#notice{font-size:14px}main:fullscreen{height:100vh}
-@media(max-width:760px){header{padding-top:18px}nav{padding-bottom:15px;gap:14px}.row{gap:5px}.row button,a{padding:11px 10px;font-size:12px}#rooms{margin-top:10px}#point{top:42%}article{padding:30px 5%}small{font-size:10px}h2{font-size:35px}}
-#rooms{display:grid;grid-template-columns:repeat(5,auto);width:max-content;max-width:100%}#rooms button{border-radius:9px;display:grid;gap:6px;justify-items:center;padding:5px 5px 8px;font-size:12px}#rooms img{width:clamp(95px,9vw,145px);height:54px;object-fit:cover;border-radius:6px}#rooms button[aria-pressed=true]{background:#fff4d8;color:#271902}#point{top:48%}#tools{justify-content:center}#room{font-style:normal}#notice{font-size:13px}#loading{position:absolute;top:28%;left:50%;transform:translateX(-50%);background:#241e19;border-radius:8px;padding:10px}
-@media(max-width:1040px){nav{padding:50px 3% 18px}#rooms{gap:4px}#rooms img{width:14vw;height:40px}#rooms button{padding:3px 3px 6px;font-size:11px}#tools{width:100%}#point{top:39%}header{padding:14px 3% 30px}header button{padding:10px}main{height:93svh;min-height:560px}}
-@media(max-width:430px){#rooms img{width:15.6vw}#rooms button{font-size:10px}#tools button{padding:10px 8px}#notice{font-size:12px}}
-#rooms{display:flex;gap:6px;flex-wrap:wrap;width:auto;justify-content:start}#rooms button{display:block;padding:10px 12px;border-radius:25px;font-size:13px}#rooms button:before{content:"↗ "}#pins button{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #fff4;background:#fff6e7;color:#182f29;white-space:nowrap}#mapbtn{background:#fff3db;color:#222}dialog{width:min(94%,550px);border:0;border-radius:18px;background:#faf6ec;color:#293e31;padding:18px;max-height:95svh}dialog::backdrop{background:#04110dcc}svg{width:100%;max-height:69svh}svg text{fill:#1a3428;font:600 12px Arial;text-anchor:middle;pointer-events:none}svg g{cursor:pointer}svg g:hover rect,svg g:focus rect,svg g.active rect{fill:#ffc58b}dialog p{font-size:14px;margin:5px}#tools{gap:4px}#tools button{min-width:32px}#room{font-style:normal}#loading{top:36%}@media(max-width:650px){#rooms button{font-size:11px;padding:8px}#tools button{padding:10px 8px}}
-</style><main><canvas tabindex="0" aria-label="360 degree panorama. Drag or use arrow keys to look around."></canvas>
-<header><a href="./">Melnti ✳</a><small><button id="mapbtn">Floor plan</button></small><button id="full">Expand</button></header>
-<div id="loading" role="status">Loading villa…</div><div id="pins"></div>
-<nav><div><small id="heading"></small><h2 aria-live="polite" id="room">Bosphorus House</h2><span id="notice">Drag to look around · Use the arrows to turn</span><div class="row" id="rooms"></div></div>
-<div class="row" id="tools"><button aria-label="Turn left">←</button><button aria-label="Turn right">→</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset</button><button>Turn around</button></div></nav><dialog><div class="row"><strong>Casa Sera / 13 viewpoints</strong><button onclick="this.closest('dialog').close()">Close ×</button></div><p>Choose a space. Orange marks your current position.</p><svg viewBox="0 0 430 490" role="group" aria-label="Villa floor plan"></svg></dialog></main>
-<article><div><small>Istanbul · Melnti Studio</small><h1>360° virtual tours for hotels and apartments</h1><p>Explore Casa Sera, a fictional villa rendered from one 3D model. Turn around at each of the 13 viewpoints or use the floor plan to jump to any room.</p><p>For your property, I connect panoramic photos into a tour with room navigation and a link to your reservation page. Have standard photos? I can build a guided gallery with the images you approve.</p></div><a href="./?tour=1#contact">Request a tour quote ↗</a></article>
-<script>
-const q=s=>document.querySelector(s),c=q('canvas'),gl=c.getContext('webgl',{alpha:false,antialias:false}),ctx=gl?null:c.getContext('2d'),tau=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),buttons=[...document.querySelectorAll('#rooms button')],tools=[...document.querySelectorAll('#tools button')],images=[],names=['Front entrance','Foyer','Living room','Dining room','Kitchen','Home office','Bedroom','Bathroom','Laundry','Garage','Terrace','Pool deck','Driveway'];
-const links=[[[1,0],[12,-72]],[[2,16],[7,118],[8,-118],[0,180]],[[3,76],[6,-49],[1,20],[10,180]],[[4,-72],[2,46],[10,0],[1,127]],[[3,-93],[10,180]],[[2,-97]],[[2,222]],[[1,-94]],[[1,83],[9,-84]],[[8,98],[12,180]],[[11,58],[2,148],[3,-145],[4,-107]],[[10,-30]],[[0,82],[9,-10]]];
-const rects=[[135,390,284,86],[166,279,98,104],[205,147,110,123],[112,147,88,123],[10,147,97,123],[320,279,99,104],[320,147,99,123],[269,279,46,104],[115,279,46,104],[10,279,100,104],[10,90,409,52],[10,10,409,75],[10,390,120,86]];
-const plan=q('svg'),loading=new Set();plan.innerHTML=rects.map(([x,y,w,h],n)=>'<g tabindex="0" role="button" aria-label="'+names[n]+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+(n===11?'#9eced2':n>=10||n===0?'#d5e1be':'#e7decc')+'"/><text transform="translate('+(x+w/2)+' '+(y+h/2+4)+') rotate('+(w<50?-90:0)+')">'+names[n]+'</text></g>').join('');
-const groups=[...plan.querySelectorAll('g')];groups.forEach((g,n)=>{g.onclick=()=>{go(n);q('dialog').close()};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}});q('#mapbtn').onclick=()=>q('dialog').showModal();
-let i=0,yaw=0,pitch=0,zoom=1,start,frame,wide=false,span;
-let program,texture,last;
-if(gl){
-program=gl.createProgram();
-function shader(type,s){let a=gl.createShader(type);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));gl.attachShader(program,a)}
-shader(gl.VERTEX_SHADER,'attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}');
-shader(gl.FRAGMENT_SHADER,`precision highp float;
-uniform vec2 size;
-uniform vec4 view;
-uniform sampler2D pano;
-void main(){
-vec2 p=gl_FragCoord.xy/size-.5;
-float f=2.*tan(view.z*3.14159265);
-vec3 ray=normalize(vec3(p.x*f,p.y*f/view.w,1.));
-float x=ray.x,y=ray.y,z=ray.z;
-float t=view.y*6.2831853;
-vec3 dir=vec3(x,y*cos(t)-z*sin(t),z*cos(t)+y*sin(t));
-vec2 uv=vec2(fract(.5+view.x+atan(dir.x,dir.z)/6.2831853),.5-asin(clamp(dir.y,-1.,1.))/3.14159265);
-vec2 h=vec2(1./2688.,0.),v=vec2(0.,1./1344.);
-vec3 col=texture2D(pano,uv).rgb;
-vec3 nearby=texture2D(pano,uv+h).rgb+texture2D(pano,uv-h).rgb+texture2D(pano,uv+v).rgb+texture2D(pano,uv-v).rgb;
-gl_FragColor=vec4(col+.13*(4.*col-nearby),1.);
-}`);
-gl.linkProgram(program);gl.useProgram(program);
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-let attr=gl.getAttribLocation(program,'pos');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
-texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
-for(let key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
-}
-
-function load(n){
- if(images[n]||loading.has(n))return;loading.add(n);
- let el=document.createElement('script');el.src=n===4?'kitchen.js':n===9?'garage.js':'house'+n+'.js';el.onerror=()=>error(n);el.onload=()=>el.remove();document.head.append(el)
-}
-function error(n){loading.delete(n);if(i===n){q('#loading').hidden=false;q('#loading').innerHTML='<button onclick="go(i)">Retry loading room</button>'}}
-function receive(n,data){
- const im=new Image();im.onload=()=>{images[n]=im;loading.delete(n);if(i===n){draw();preload()}};im.onerror=()=>error(n);im.src=data
-}
-function preload(){for(let [n] of links[i])load(n)}
-function go(n,update=true){
- i=n;yaw=0;pitch=.019;zoom=1;start=null;
- if(update)history.replaceState(null,'','#view-'+n);
- q('#room').textContent=names[i];groups.forEach((g,k)=>g.classList.toggle('active',k===i));
- q('#loading').textContent='Loading '+names[n]+'…';
- q('#rooms').replaceChildren();q('#pins').replaceChildren();
- links[i].forEach(([id,angle])=>{for(let target of ['#rooms','#pins']){
- let btn=document.createElement('button');btn.textContent=names[id];btn.onclick=()=>go(id);btn.dataset.angle=angle;btn.hidden=target==='#pins';q(target).append(btn)
- }});
- draw();if(images[i])preload();else load(i)
-}
-function draw(){
- let im=images[i];q('#loading').hidden=!!im;c.style.visibility=im?'visible':'hidden';
- q('#heading').textContent='CASA SERA   /   '+String(i+1).padStart(2,'0')+' OF 13    ·    '+((Math.round(yaw*360)%360+360)%360)+'°';
- if(!im)return;
-const d=Math.min(devicePixelRatio,2),W=Math.min(3200,Math.round(c.clientWidth*d)),H=Math.min(2400,Math.round(c.clientHeight*d));
-if(c.width!==W||c.height!==H){c.width=W;c.height=H}
-
-const ratio=c.clientWidth/c.clientHeight;
-span=gl?Math.min(.35,Math.atan(1.39*Math.min(1,ratio/1.23)/zoom)/Math.PI):Math.min(.39,ratio*.34)/zoom;
-let vh=span/ratio;
-pitch=clamp(pitch,gl?-.249:vh-.5,gl?.249:.5-vh);
-if(gl){
-gl.viewport(0,0,W,H);
-if(last!==im){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);last=im}
-gl.uniform2f(gl.getUniformLocation(program,'size'),W,H);gl.uniform4f(gl.getUniformLocation(program,'view'),yaw,pitch,span,ratio);gl.drawArrays(gl.TRIANGLES,0,3)
-}else{
-ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-let left=((.5+yaw-span/2)%1+1)%1,top=.5+pitch,scale=W/span;
-const sw=im.width,sh=im.height;
-for(let k=0;k<2;k++)ctx.drawImage(im,(k-left)*scale,H/2-top*scale*sh/sw,scale,scale*sh/sw);}
-
- const half=Math.tan(span*Math.PI),pitchRad=pitch*tau;
- let placed=[];
- for(let pin of q('#pins').children){
- let angle=(Number(pin.dataset.angle)/360-yaw);angle-=Math.round(angle);
- let left=gl?.5+Math.tan(angle*tau)/(2*half*Math.cos(pitchRad)):.5+angle/span;
- let top=gl?.5-Math.tan(pitchRad)*ratio/(2*half):.5-pitch/vh;
- let hide=Math.abs(angle)>.24||left<.07||left>.93||top<.2||top>.65||Math.abs(pitch)>.17;
- if(!hide&&placed.some(x=>Math.abs(left-x)*c.clientWidth<145))hide=true;
- if(!hide)placed.push(left);
- pin.hidden=hide;pin.style.left=clamp(left*c.clientWidth,72,c.clientWidth-72)+'px';pin.style.top=top*100+'%'
- }
- tools[2].disabled=zoom<=.8;tools[3].disabled=zoom>=1.7
-}
-function move(dx,dy=0){yaw=(yaw+dx)%1;pitch+=dy;cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
-
-tools.forEach((b,k)=>b.onclick=()=>{if(k===4)return go(i);if(k<2)return move((k?1:-1)/12);if(k===5)return move(.5);zoom=clamp(zoom+(k===2?-.2:.2),.8,1.7);draw()});
-c.onpointerdown=e=>{start=e;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(start&&span){move((start.clientX-e.clientX)*span/c.clientWidth,(start.clientY-e.clientY)*span/c.clientWidth);start=e}};c.onpointerup=c.onlostpointercapture=c.onpointercancel=()=>start=null;
-c.onkeydown=e=>{if(e.key===' '){e.preventDefault();move(.5);return}let a={ArrowLeft:[-.04],ArrowRight:[.04],ArrowUp:[0,-.03],ArrowDown:[0,.03]}[e.key];if(a){e.preventDefault();move(...a)}};
-q('#full').hidden=!document.fullscreenEnabled;q('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():q('main').requestFullscreen();document.onfullscreenchange=()=>{q('#full').textContent=document.fullscreenElement?'Close':'Expand';draw()};window.onresize=draw;let id=Number(location.hash.split('view-')[1]);go(Number.isInteger(id)&&names[id]?id:0,false)
-</script></html>
+*{box-sizing:border-box}body{margin:0;background:#102723;color:#faf5e9;font:16px/1.5 system-ui}header,aside,section{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4vw}a{color:inherit;text-underline-offset:4px}header a{text-decoration:none;font-weight:600}header a:first-child{font-size:21px;letter-spacing:-1px}b{color:#e5f696}.cta{display:inline-block;background:#e5f696;color:#142a22;border-radius:48px;padding:12px 20px;font:600 14px system-ui;text-decoration:none}.cta:hover{background:white}iframe{display:block;width:100%;height:73vh;height:73svh;border:none;background:#171918}aside{font-size:14px;flex-wrap:wrap;color:#ece7d9}section{background:#f6f3e9;color:#142921;padding:6vw 5vw;align-items:start}article{max-width:47%}h1,h2{font:normal clamp(38px,5vw,92px)/1.05 Georgia;letter-spacing:-.05em;margin:16px 0}h2{font-size:clamp(32px,3vw,54px)}small{font:12px monospace;letter-spacing:.13em}p{max-width:54ch}section .cta{background:#12362e;color:white}section .cta:hover{background:#305548}@media(max-width:720px){section{display:block;padding:34px 6vw}article{max-width:none}article+article{margin-top:40px}header a:first-child{font-size:18px}.cta{padding:12px}aside{gap:8px}iframe{height:67svh}}
+</style></head><body>
+<header><a href="./"><b>✳</b> Melnti Studio</a><a class="cta" href="./?tour=1#contact">Discuss a tour ↗</a></header>
+<main>
+<iframe title="Villa Passage — Matterport Gallery 360° walkthrough" src="https://my.matterport.com/show?play=1&amp;lang=en-US&amp;m=dY1BiwctUaK" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+<aside><span>Drag to look around · Tap a floor circle to move</span><a href="https://discover.matterport.com/space/villa-passage">Villa Passage · Matterport Gallery photos &amp; tour ↗</a></aside>
+<section><article><small>GUSTAVIA / ST BARTHÉLEMY</small><h1>Villa Passage</h1>
+<p>Look for the curved mirrors above the sofa. Then follow the living space out to the terrace and turn back to see how the rooms connect.</p>
+<p>This example uses a public tour shared by Matterport Gallery. Melnti Studio built this webpage. The property scan and photography are third-party work.</p></article>
+<article><h2>Show guests around before they book.</h2><p>I’m Bryan. I build mobile-friendly pages that put your property tour, room details and booking link in one place.</p><p>Send me your existing tour link or original 360° photos and the number of rooms you want to show. I’ll reply with a scope and quote.</p><a class="cta" href="https://wa.me/237681559680?text=Hi%20Bryan%2C%20I%27d%20like%20a%20quote%20for%20a%20property%20tour%20page.">Ask Bryan on WhatsApp ↗</a></article></section></main></body></html>
