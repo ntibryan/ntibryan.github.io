@@ -4,7 +4,7 @@
 </style><main><canvas tabindex="0" aria-label="Apartment panorama. Drag or use arrow keys to look around."></canvas>
 <header><div><small>Archway &nbsp; / &nbsp; Istanbul</small><h1>Bosphorus House</h1><span id="label" aria-live="polite"></span></div><a href="./#archway">Exit tour ↗</a></header>
 <button class="pin" hidden></button><nav><div class="controls" id="rooms"><button>Living room</button><button>Kitchen</button><button>Bedroom</button></div><div class="controls"><button aria-label="Pan left" id="left">←</button><button aria-label="Pan right" id="right">→</button><button aria-label="Zoom out" id="minus">−</button><button aria-label="Zoom in" id="plus">+</button><button id="reset">Reset</button></div></nav></main>
-<footer><div><small>Melnti Studio · Interactive concept</small><p>Drag to explore or pick a room. This fictional apartment uses AI-generated panoramas.</p></div><a href="./#contact">Get a tour for your property ↗</a></footer>
+<footer><div><small>Melnti Studio · Interactive concept</small><p>Drag to explore or pick a room. This fictional apartment uses AI-generated panoramas.</p></div><a href="./?tour=1#contact">Get a tour for your property ↗</a></footer>
 <script>
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),im=new Image(),pin=document.querySelector('.pin'),buttons=[...document.querySelectorAll('#rooms button')],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let room=0,x=.5,y=.5,z=1,w=1,h=1,start=null;
@@ -16,7 +16,7 @@ w=Math.min(.992,W/H*.48)/z;h=w*2*H/W;
 x=clamp(x,w/2+.002,.998-w/2);y=clamp(y,h/2+.002,.998-h/2);
 let n=im.naturalWidth;
 ctx.drawImage(im,(x-w/2)*n,((room===2?1:0)+y-h/2)*n/2,w*n,h*n/2,0,0,c.width,c.height);
-let dest=room===2?0:x>.72?0:x<.38?2:1;
+let dest=room===2?0:x>.67?0:x<.38?2:1;
 let px=((room===2?.09:dest===2?.1:dest===0?.49:.88)-x)/w+.5;
 pin.style.left=clamp(px*W,78,W-78)+'px';pin.style.top='53%';pin.hidden=false;
 pin.textContent=(px<.5?'← ':'')+buttons[dest].textContent+(px>=.5?' →':'');pin.onclick=()=>go(dest);
