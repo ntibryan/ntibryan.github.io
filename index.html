@@ -1,143 +1,31 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff9ed">
-<title>Melnti Studio — Web design by Bryan Nti Babila</title>
-<meta name="description" content="Independent web design by Bryan Nti Babila. Explore interactive concepts for restaurants, barbers and property listings, then share your project by email or WhatsApp.">
-<link rel="stylesheet" href="photography.css"><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#1b172b;--paper:#fff9ed;--pink:#ff89c9;--lime:#d6fc60;--purple:#7042ed}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 Arial,Helvetica,sans-serif}
-a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}button{background:none;border:0;padding:0}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #008eac;outline-offset:4px}
-.wrap{width:min(90%,1280px);margin:auto}.row,nav,header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-header{padding:24px 0;border-bottom:1.5px solid}nav{gap:32px;font-weight:bold;font-size:15px}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-1.45px;font-size:25px}
-.star{display:inline-block;animation:turn 22s linear infinite;line-height:1;color:var(--purple);font-size:39px}
-.pill{display:inline-flex;justify-content:center;align-items:center;gap:18px;font-weight:bold;border:2px solid var(--ink);background:var(--ink);color:white;border-radius:99px;padding:13px 22px;transition:transform .2s,box-shadow .2s;font-size:16px}
-.pill:hover{transform:translate(-2px,-3px);box-shadow:4px 5px 0 var(--pink)}nav .pill{padding:9px 18px;font-size:15px}.green{background:var(--lime);color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:2%;padding:5vw 0}
-h1,h2,h3,p{margin:0}h1,h2,h3{line-height:.97;letter-spacing:-.075em}h1{font-size:clamp(54px,7.35vw,108px);margin:22px 0 24px}h1 em{font-family:Georgia,serif;font-weight:normal;color:var(--purple);font-size:1.08em}
-.tag{font:700 12px/1.4 monospace;letter-spacing:1.3px;text-transform:uppercase}.hero p{max-width:465px;font-size:clamp(17px,1.45vw,21px);margin-bottom:29px}
-.hero svg{width:100%;display:block}.spin{transform-origin:270px 270px;animation:turn 45s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-11px)}}.bob{animation:bob 4s ease-in-out infinite}
-.pause{font:600 12px monospace;display:block;margin:-12px 0 0 auto;padding:9px}.still *{animation-play-state:paused!important}
-.band{border-block:2px solid;background:var(--lime);padding:17px 0}.band .wrap{display:flex;align-items:center;justify-content:space-around;font-size:clamp(15px,2vw,28px);font-weight:800;letter-spacing:-.05em}
-h2{font-size:clamp(44px,5.4vw,78px)}#work,#studio{padding:82px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
-.card{text-align:left;min-width:0}.card>span{display:block;font-weight:700;margin:14px 0 3px;font-size:20px;letter-spacing:-.04em}.card small{font-size:15px}
-#studio{border-top:1px solid;display:grid;grid-template-columns:1fr 1.3fr;gap:30px}#studio p{font-size:clamp(19px,2vw,28px);letter-spacing:-.03em}
-#contact{background:#33205e;color:var(--paper);padding:75px 0 30px}#contact h2{color:var(--pink)}#contact p{margin:22px 0 26px;max-width:500px}
-.links{justify-content:start;gap:12px}.links a{background:var(--lime);color:var(--ink)}.links a+a{background:var(--paper)}
-footer{margin-top:60px;padding-top:24px;border-top:1px solid #ffffff70;font-size:14px}
-dialog{width:min(94%,640px);max-height:90dvh;background:var(--bg);color:var(--fg);border:2px solid var(--ink);padding:clamp(18px,4vw,38px);border-radius:22px}dialog::backdrop{background:#150c30b8}body:has(dialog[open]){overflow:hidden}
-dialog h2{margin:24px 0;font-size:46px}dialog button,select,input{border:1px solid currentColor;border-radius:24px;padding:8px 14px;font:inherit;background:var(--bg);color:var(--fg)}dialog button:hover,dialog button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-#choices{display:flex;flex-wrap:wrap;gap:8px}.item{border-top:1px solid;padding:14px 0}.item:first-child{margin-top:20px}.item small{display:block;font-size:14px}.item .row{gap:8px}.result{margin-top:14px;line-height:1.5}dialog label{display:block;margin:10px 0}dialog select{max-width:100%}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:25px;padding:48px 0 32px}.hero svg{max-width:440px;margin:auto}h1{font-size:clamp(36px,12.4vw,90px)}.grid,#studio{grid-template-columns:1fr}.grid{gap:36px}.poster{aspect-ratio:1.3}.poster svg{width:min(41%,240px)}.poster strong,.card:nth-child(2) strong{font-size:38px}nav>a:not(.pill){display:none}.logo{font-size:21px}.star{font-size:30px}header{gap:4px;padding:16px 0}nav .pill{padding:8px 13px;font-size:14px;gap:6px}.band .wrap{font-size:14px}.band span:last-child,.band span:nth-last-child(2){display:none}#work,#studio,#contact{padding:48px 0}.links a{font-size:14px;gap:6px;padding:12px}.wrap{width:89%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.pause{display:none}}
-body{transition:background .4s,color .4s}
-.night{--paper:#161329;--ink:#fff7e7;--purple:#c4abff;background:radial-gradient(ellipse 70% 680px at 80% 250px,#422466,transparent),var(--paper)}
-.night .pill,.night .band,.night .poster,.night #contact{--ink:#1b172b;--paper:#fff9ed}
-.night .band{color:#1b172b}.night nav .pill,.night .hero .pill{background:var(--lime);color:#19152a}
-.night .spin{fill:#fe91ce}.night #sky{fill:#9064fa}
-#theme{font-size:14px;font-weight:bold;border:1px solid;border-radius:30px;padding:8px 13px}
-#theme:hover,.brief button:hover,.brief button[aria-pressed=true]{background:var(--pink);color:#19152a}
-.hero .links{gap:20px}.quote{font-weight:bold;text-decoration:underline;text-underline-offset:5px;font-size:16px}
-.hero svg{overflow:visible}.hero .tag:before{content:"";display:inline-block;width:10px;height:10px;background:var(--lime);border:1.5px solid;border-radius:50%;margin-right:9px;vertical-align:-1px}
-#studio h2 em{font-family:Georgia;color:var(--purple);font-weight:400}
-@media(max-width:820px){nav{gap:6px}#theme{font-size:12px;padding:8px}nav .pill{padding:7px 10px}.hero .links{gap:13px}.hero .pill{padding:12px 15px}.quote{font-size:14px}}
-@media(max-width:390px){.logo{font-size:18px;gap:4px}.star{font-size:24px}nav .pill{font-size:12px}}
-
-.card{align-self:start;container-type:inline-size}
-.preview{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:.72;background:#272320;color:white;border-radius:19px;padding:7%;box-shadow:0 12px 24px #1b10231b}
-.photo{position:absolute;inset:0;background-size:303% auto;background-position:var(--pos) 50%;background-repeat:no-repeat;transition:transform .7s;z-index:-2}
-.preview:after,.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(#10080098,transparent 32%,transparent 43%,#100a06ed);z-index:-1}
-.card:is(:hover,:focus-visible) .photo{transform:scale(1.06)}
-.brand{display:flex;justify-content:space-between;align-items:center;font:italic 7cqw Georgia;letter-spacing:-.05em}
-.brand i{font:600 10px Arial;letter-spacing:.12em;text-transform:uppercase}
-.headline{margin-top:auto;font:normal 12cqw/.96 Georgia;letter-spacing:-.06em;text-wrap:balance}
-.action{align-self:start;margin-top:6%;border-radius:50px;background:#ffedc9;color:#442314;padding:3% 6%;font:bold clamp(13px,3.7cqw,17px) Arial}
-.card:nth-child(2) .headline,.card:nth-child(2) .brand{font-family:Arial;font-style:normal;font-weight:1000;letter-spacing:-.075em;text-transform:uppercase}
-.card:nth-child(2) .action{background:var(--lime);color:#111;border-radius:3px}
-.card:nth-child(3) .brand{font-style:normal}
-.card:nth-child(3) .action{background:white;color:#192a38;border-radius:6px;width:100%;display:flex;justify-content:space-between}
-.card>span{margin-top:22px}.card small{display:block;max-width:41ch;line-height:1.55}
-.cover{isolation:isolate;position:relative;overflow:hidden;color:white;border-radius:14px;margin:18px 0;display:flex;align-items:end;min-height:155px;padding:20px}
-.cover h2{margin:0;font:italic 42px Georgia;letter-spacing:-.06em}
-dialog[data-kind="1"] h2{font:900 40px Arial;letter-spacing:-.07em}
-dialog[data-kind="2"] h2{font-style:normal}
-dialog .result{background:var(--fg);color:var(--bg);border-radius:12px;padding:14px;font-weight:bold}
-dialog .tag{font-size:10px;letter-spacing:.6px}dialog .row{gap:8px}
-#items button{margin-bottom:4px}
-.nextlink{display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-top:22px;font-weight:bold}
-@media(max-width:820px){.card{width:min(100%,480px);margin:auto}.preview{aspect-ratio:.85}.headline{font-size:10cqw}}
-</style></head>
-<body id="top">
-<header class="wrap"><a class="logo" href="#top"><span class="star" aria-hidden="true">✳</span>Melnti Studio</a><nav><button id="theme" aria-label="Toggle night colours" aria-pressed="false">☾ Night</button><a href="#work">Work</a><a href="#studio">Studio</a><a class="pill" href="#contact">Say hello ↗</a></nav></header>
-<main><section class="hero wrap"><div><div class="tag">Independent web design</div>
-<h1>Small business.<br>Big <em>personality.</em></h1>
-<p>I’m Bryan. I build colourful, easy-to-use websites for independent businesses, from neighbourhood barbers to online shops.</p>
-<div class="links"><a class="pill" href="#work">Try the demos ↓</a><a class="quote" href="#contact">Get a quote ↗</a></div></div>
-<div><svg viewBox="0 0 540 540" role="img" aria-label="Smiling orange flower with a violet orbit, bright stars and a pink cursor">
-<defs><path id="petal" d="M226 200C160 15 380 15 314 200L270 270Z"/></defs>
-<circle cx="270" cy="270" id="sky" r="230" fill="#d7c6ff"/>
-<g stroke="#1b172b" stroke-width="4" stroke-linejoin="round">
-<ellipse cx="270" cy="270" rx="277" ry="117" transform="rotate(-24 270 270)" fill="none"/>
-<g class="spin" fill="#ff723d">
-<use href='#petal' transform='rotate(0 270 270)'/>
-<use href='#petal' transform='rotate(45 270 270)'/>
-<use href='#petal' transform='rotate(90 270 270)'/>
-<use href='#petal' transform='rotate(135 270 270)'/>
-<use href='#petal' transform='rotate(180 270 270)'/>
-<use href='#petal' transform='rotate(225 270 270)'/>
-<use href='#petal' transform='rotate(270 270 270)'/>
-<use href='#petal' transform='rotate(315 270 270)'/>
-</g><g transform="rotate(-12 270 270)"><circle cx="270" cy="270" r="110" fill="#ffe15a"/>
-<g id="eyes" fill="#1b172b"><ellipse cx="242" cy="242" rx="8" ry="24"/><ellipse cx="298" cy="242" rx="8" ry="24"/></g>
-<path d="M205 279 Q269 377 335 279M195 286l20-14m110 0 20 14" fill="none" stroke-width="7" stroke-linecap="round"/></g>
-<g class="bob"><path d="M98 28L112 87 170 99 112 113 98 172 83 113 24 99 83 86Z" fill="#d6fc60"/>
-<path d="M373 347L508 403 446 421 482 474 449 495 415 439 375 484Z" fill="#ff89c9"/>
-<circle cx="479" cy="125" r="22" fill="#7042ed"/><circle cx="63" cy="418" r="14" fill="#ff89c9"/></g></g></svg>
-<button class="pause" onclick="this.textContent=document.body.classList.toggle('still')?'▶ Play motion':'Ⅱ Pause motion'">Ⅱ Pause motion</button></div></section>
-<div class="band"><div class="wrap"><span>Web design</span><span>✳</span><span>WordPress</span><span>✳</span><span>E-commerce</span><span>✳</span><span>SEO</span></div></div>
-<section class="wrap" id="work"><div class="row"><h2>Try the websites.</h2><span class="tag">Three interactive concepts</span></div>
-<div class="grid"></div></section>
-<section class="wrap" id="studio"><h2>Hi, I’m <em>Bryan.</em></h2><p>I run Melnti Studio, an independent web design practice. I start with the task your customers come for, like finding a price or choosing an appointment. Then I build the page around it. The three demos use fictional businesses, sample data and AI-generated photography. You can try them without sharing any personal information.</p></section></main>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Melnti Studio — Bryan Nti Babila · Web design & development</title><meta name="description" content="Independent WordPress and web design in Istanbul. Explore The Vital Pup and try four working design concepts."><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="photography.css">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{background:#000;color:#faf7ef;font:17px/1.5 Arial,sans-serif}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}button{background:none;border:0;padding:0}h1,h2,h3,.logo{line-height:.95;letter-spacing:-.073em}h1{font-size:clamp(68px,9vw,155px)}h2{font-size:clamp(49px,6.7vw,116px)}h3{font-size:clamp(32px,3.4vw,62px)}em{font-family:Georgia;font-weight:400}p{max-width:46ch;margin:1.3em 0}small,.tag{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}.wrap{width:min(89%,1440px);margin:auto}.row,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:26px 0;border-bottom:1px solid #ffffff36;font-size:15px}.logo{font-weight:bold;font-size:29px;margin-right:auto}.logo i{color:#b598ff}nav a:hover,footer a:hover{text-decoration:underline}.btn,button,select{display:inline-block;padding:12px 21px;border:1px solid;border-radius:99px;font:bold 15px Arial;transition:.25s}.btn{background:#c7afff;color:#10091c;border-color:transparent}.btn:hover,button:hover,button[aria-pressed=true]{background:#f95e2a;color:#100800;transform:translateY(-2px)}
+.hero{position:relative;padding:clamp(68px,8vw,130px) 0;isolation:isolate}.hero h1{margin-top:30px}.hero em{color:#c6aaff}.hero p{font-size:clamp(17px,1.5vw,24px);width:45%;color:#ccc9cf}.mark{position:absolute;right:-5%;width:64%;aspect-ratio:2.01;top:23%;background-size:100% auto;background-repeat:no-repeat;z-index:-1;animation:float 6s ease-in-out infinite alternate}.hero .tag{color:#ff865b}.hero a{border-bottom:1px solid;padding-bottom:6px}.hero a:hover{color:#c6aaff}
+@keyframes float{to{transform:translateY(-5%) rotate(4deg);filter:hue-rotate(22deg)}}.still *{animation-play-state:paused!important}
+.ribbon{background:#c5abff;color:black;padding:19px 0}.ribbon button{font-size:12px;padding:7px 13px}
+#work{background:#f6f3eb;color:#161513;padding:7vw 0}.feature,.split,.grid{display:grid;grid-template-columns:1fr 1fr}.feature{background:#083e34;color:#fff4df;margin:44px 0 8vw;border-radius:24px;overflow:hidden}.copy{padding:clamp(26px,5vw,90px);align-self:center}.copy h2,.copy h3{margin-top:24px}.copy .btn{background:#ffba8d}.dog,.fashion{background-size:201% auto;background-position:left 99.8%;aspect-ratio:1}.fashion{background-position:right 99.8%}.feature .dog{align-self:center;width:100%}.grid{gap:48px 3vw;margin-top:36px}.card{display:block}.card h3{margin:20px 0 10px;display:flex;justify-content:space-between}.card h3:after{content:'↗';transition:.3s}.card:hover h3:after{transform:translate(4px,-5px)}.scene{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:1.15;background:#222;color:white;isolation:isolate}.scene>div{position:absolute;inset:0;transition:transform .7s}.card:hover .scene>div{transform:scale(1.05)}.photo{background-size:303% auto;background-position:var(--x) center}.scene strong{position:absolute;inset:0;display:flex;align-items:end;padding:6%;font:italic 5vw/.95 Georgia;letter-spacing:-.06em;background:linear-gradient(transparent 43%,#0009)}.scene .bold{font:900 5vw/.9 Arial;letter-spacing:-.08em}.scene .clean{font-style:normal}.card small{letter-spacing:.03em}
+#studio{background:#37139b;padding:8vw 0}.split{gap:4vw;align-items:center}.split p{font-size:clamp(19px,2vw,30px)}#contact{padding:8vw 0 32px}#contact h2{margin:30px 0}footer{margin-top:7vw;padding-top:24px;border-top:1px solid #555;font-size:14px}.brief{display:flex;flex-wrap:wrap;gap:8px}.brief button{font-size:14px}.links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.links a+a{text-decoration:underline}#draft{margin:24px 0;color:#ccc;max-width:58ch}
+#project{background:var(--bg);color:var(--fg);min-height:100vh;padding-bottom:60px}#project nav{border-color:currentColor;margin-bottom:45px}#project .scene{aspect-ratio:1;position:sticky;top:20px;align-self:start}#project h2{margin:18px 0;font-size:clamp(46px,5vw,85px)}#project h3{margin:24px 0 10px;font-size:28px}#project .btn,.result{background:var(--fg);color:var(--bg)}.result{padding:18px;margin:22px 0;border-radius:12px}.item{border-top:1px solid;padding:15px 0}.item small{display:block;letter-spacing:0;text-transform:none;margin-top:5px;font:15px Arial}#items button,#choices button,select{margin:4px 0;padding:10px 15px}select{background:var(--bg);color:inherit;max-width:100%}label{display:block;margin:12px 0}#project a:not(.btn){text-decoration:underline;text-underline-offset:4px}#project .split{align-items:start}.next{margin-top:52px;border-top:1px solid;padding:25px 0}.next a{font-weight:bold}
+@media(max-width:800px){.wrap{width:90%}nav{gap:10px;font-size:13px}.logo{font-size:24px}nav .btn{padding:10px 14px;font-size:13px}nav .about{display:none}.hero{display:flex;flex-direction:column;align-items:start;padding:36px 0 48px}.hero h1{font-size:16vw;margin-top:18px}.hero p{width:100%;margin-top:8px}.mark{position:relative;top:auto;right:auto;width:100%;margin:30px 0 14px}.ribbon .tag{font-size:10px;letter-spacing:0}.feature,.split,.grid{grid-template-columns:1fr}.feature{margin:28px 0 58px}.scene strong,.scene .bold{font-size:10vw}#work,#studio,#contact{padding:55px 0}#project .scene{position:relative;top:0;aspect-ratio:1.6}#project nav{margin-bottom:20px}.split{gap:23px}.split p{font-size:18px}.grid{gap:36px}.card h3{margin:16px 0 6px}.tag{font-size:11px}.item .row{gap:6px}.next{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@supports(animation-timeline:view()){.card,.feature{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 33%}@keyframes rise{from{opacity:.35;transform:translateY(40px)}}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#motion{display:none}}
+</style>
+<body><main id="home"><div class="wrap"><nav><a class="logo" href="#home" aria-label="Melnti Studio">Melnti<i>✳</i></a><a href="#work">Work</a><a class="about" href="#studio">Studio</a><a class="btn" href="#contact">Get a quote ↗</a></nav>
+<section class="hero"><div class="tag">Istanbul &nbsp; / &nbsp; Independent web studio</div><h1>Melnti<br><em>Studio.</em></h1><div class="art mark"></div><p>I’m Bryan. I build websites where people can compare products, choose a service and book a visit.</p><a href="#work">Explore the work &nbsp; ↓</a></section></div>
+<div class="ribbon"><div class="wrap row"><span class="tag">Web design ✳ WordPress ✳ WooCommerce</span><button id="motion">Pause motion</button></div></div>
+<section id="work"><div class="wrap"><h2>Selected <em>work.</em></h2><article class="feature"><div class="dog art"></div><div class="copy"><small>01 / WordPress case study</small><h3>The Vital Pup</h3><p>Which bed suits a dog that sleeps in a crate? A pet review site built around the questions people ask before they buy.</p><a class="btn" href="#vital">See the case study ↗</a></div></article>
+<div class="row"><h3>Try the concepts.</h3><small>04 interactive demos</small></div><div class="grid"></div></div></section>
+<section id="studio"><div class="wrap split"><h2>Bryan<br><em>Nti Babila.</em></h2><div><small>Behind Melnti Studio</small><p>I’m a web designer and WordPress developer based in Istanbul. I work with independent businesses on new websites, redesigns and WooCommerce shops.</p><p>We start with one question. What should a customer be able to do on your site?</p><a class="btn" href="https://www.linkedin.com/in/bryan-nti-9238b5452/">LinkedIn ↗</a></div></div></section>
 <section id="contact"><div class="wrap"><h2>What are you building?</h2><p>Choose a starting point. You can edit the message in WhatsApp or email before sending it.</p>
 <div class="brief" role="group" aria-label="Project type"><button aria-pressed="true">New website</button><button aria-pressed="false">Redesign</button><button aria-pressed="false">Online shop</button><button aria-pressed="false">Help me decide</button></div>
 <div id="draft" aria-live="polite"></div>
-<div class="links"><a class="pill" id="wa" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" id="mail" href="mailto:melntiholdings@gmail.com">melntiholdings@gmail.com ↗</a></div>
-<footer><span>© Melnti Studio · Bryan Nti Babila</span><a href="#top">Back to top ↑</a></footer></div></section>
-<dialog aria-labelledby="title"><div class="row"><span class="tag">Concept · Sample data only</span><button onclick="this.closest('dialog').close()">Close ×</button></div><div class="cover"><div class="photo"></div><h2 id="title"></h2></div><div id="choices"></div><div id="items"></div><div class="result" aria-live="polite"></div><a href="#contact" class="nextlink" onclick="dialog.close();brief(0)">Ask Bryan about a similar site ↗</a></dialog>
+<div class="links"><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" id="mail" href="mailto:melntiholdings@gmail.com">melntiholdings@gmail.com ↗</a></div>
+<p><small>Concepts use sample data. Project artwork includes AI-generated images.</small></p><footer><span>© Melnti Studio · Bryan Nti Babila</span><a href="#home">Back to top ↑</a></footer></div></section>
+</main>
+<main id="project" hidden><div class="wrap"><nav><a href="#work">← All work</a><small id="type"></small></nav><div class="split"><div id="visual" class="scene"></div><section><small id="genre"></small><h2 id="name"></h2><div id="choices"></div><div id="items"></div><div class="result" aria-live="polite"></div><a id="ask" href="#contact">Discuss a similar project ↗</a></section></div><div class="next row"><a href="#work">All work</a><a id="next"></a></div></div></main>
 <script>
-const projects=[
- ['Salt & Fig','#fff1da','#692822','Restaurant menu','Guests can put together a meal and see the bill change with every dish.','Pasta made<br>by hand.','Explore menu','Trattoria'],
- ['NORTH CUT','#152421','#dbff75','Barber appointments','Pick a service and preview the time and price before booking.','Stay<br>sharp.','Choose a slot','Barbershop'],
- ['Archway','#f7f4ed','#243847','Property search','Renters can narrow the listings by monthly budget and bedroom count.','Space to<br>call home.','Find a rental','Residences']
-];
-const q=s=>document.querySelector(s),dialog=q('dialog'),choice=q('#choices'),items=q('#items'),result=q('.result');
-function menu(){
- const meals=[['Charred aubergine','Tahini, lemon, herbs',12],['Pappardelle','Slow-roasted tomato, basil, parmesan',18],['Rosemary potatoes','Sea salt and garlic',7],['Honey figs','Pistachio cream',8]];
- let cart=[0,0,0,0];
- items.innerHTML=meals.map(([name,desc,price],i)=>`<div class="item"><div class="row"><b>${name} · $${price}</b><div><button aria-label="Remove ${name}">−</button> <span>0</span> <button aria-label="Add ${name}">+</button></div></div><small>${desc}</small></div>`).join('');
- function total(){result.textContent='Sample order total · $'+cart.reduce((sum,n,i)=>sum+n*meals[i][2],0)}
- items.querySelectorAll('.item').forEach((el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{cart[i]=Math.max(0,cart[i]+(j?1:-1));el.querySelector('span').textContent=cart[i];total()}));total()
-}
-function barber(){
- choice.innerHTML='<label>Choose a service <select><option>Classic cut · $25</option><option>Skin fade · $32</option><option>Beard trim · $12</option></select></label>';
- items.innerHTML='<div class="item">Choose a time for Saturday</div>'+['10:00','11:30','13:00','15:30'].map(t=>'<button aria-pressed="false">'+t+'</button> ').join('');
- let time='';function update(){result.textContent=time?choice.querySelector('select').value+' · Saturday at '+time+'. Preview only. No booking was made.':'Select a time to preview your appointment.'}
- choice.querySelector('select').onchange=update;items.querySelectorAll('button').forEach(b=>b.onclick=()=>{time=b.textContent;items.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));update()});update()
-}
-function homes(){
- choice.innerHTML='<label>Min. bedrooms <select><option value="0">Any</option><option value="1">1</option><option value="2">2</option></select></label><label>Monthly rent <select><option value="2000">Up to $2,000</option><option value="1300">Up to $1,300</option><option value="900">Up to $900</option></select></label>';
- const [beds,rent]=choice.querySelectorAll('select');
- function filter(){const found=[['Garden studio',0,850],['Harbour loft',1,1250],['Cedar Court',2,1490],['Parkside flat',2,1790]].filter(([,b,r])=>b>=+beds.value&&r<=+rent.value);
- items.innerHTML=found.map(([n,b,r])=>'<div class="item row"><b>'+n+'</b><span>'+(b?b+' bed':'Studio')+' · $'+r+'/mo</span></div>').join('');result.textContent=found.length?found.length+' matching '+(found.length===1?'home':'homes'):'No matches. Try a higher budget or fewer bedrooms.'}beds.onchange=rent.onchange=filter;filter()
-}
-projects.forEach(([name,bg,fg,label,desc,headline,action,category],i)=>{
- const b=document.createElement('button');b.className='card';b.setAttribute('aria-haspopup','dialog');
- b.innerHTML=`<div class="preview" style="--pos:${[.25,50,99.75][i]}%"><div class="photo"></div><div class="brand">${name}<i>${category}</i></div><div class="headline">${headline}</div><div class="action">${action} &nbsp; ↗</div></div><span>${label}</span><small>${desc}</small>`;
- b.onclick=()=>{dialog.dataset.kind=i;dialog.style.cssText='--pos:'+([.25,50,99.75][i])+'%;--bg:'+bg+';--fg:'+fg;q('#title').textContent=name;choice.replaceChildren();items.replaceChildren();result.textContent='';[menu,barber,homes][i]();dialog.showModal();dialog.scrollTop=0};q('.grid').append(b)
-});
-
+const q=s=>document.querySelector(s),choice=q('#choices'),items=q('#items'),result=q('.result');
 // Update this number after changing SIMs. Include country code, digits only.
 const WHATSAPP = '237681559680';
 const services=[...document.querySelectorAll('.brief button')];
@@ -149,14 +37,59 @@ function brief(i){
  q('#mail').href='mailto:melntiholdings@gmail.com?subject='+encodeURIComponent(services[i].textContent)+'&body='+encodeURIComponent(msg)
 }
 services.forEach((b,i)=>b.onclick=()=>brief(i));brief(0);
-q('#theme').onclick=function(){
- const dark=document.body.classList.toggle('night');
- this.setAttribute('aria-pressed',String(dark));this.textContent=dark?'☀ Day':'☾ Night';
-};
-const eyes=q('#eyes'),motion=matchMedia('(prefers-reduced-motion: reduce)');
-window.addEventListener('pointermove',e=>{
- if(motion.matches||document.body.classList.contains('still')||e.pointerType==='touch')return;
- const box=q('#sky').getBoundingClientRect(),x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2,k=10/Math.max(120,Math.hypot(x,y));
- eyes.setAttribute('transform','translate('+x*k+' '+y*k+')')
-});
+function menu(){
+ const meals=[['Charred aubergine','Tahini, lemon, herbs',12],['Pappardelle','Slow-roasted tomato, basil, parmesan',18],['Rosemary potatoes','Sea salt and garlic',7],['Honey figs','Pistachio cream',8]];
+ choice.innerHTML='<label>Reserve a table for Saturday <select><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></label><label>Dinner <select><option>18:30</option><option>20:00</option><option>21:30</option></select></label><h3>Dinner menu</h3>';choice.onchange=total;let cart=[0,0,0,0];
+ items.innerHTML=meals.map(([name,desc,price],i)=>`<div class="item"><div class="row"><b>${name} · $${price}</b><div><button aria-label="Remove ${name}">−</button> <span>0</span> <button aria-label="Add ${name}">+</button></div></div><small>${desc}</small></div>`).join('');
+ function total(){result.textContent='Table preview · '+[...choice.querySelectorAll('select')].map(x=>x.value).join(' · ')+' · Food $'+cart.reduce((sum,n,i)=>sum+n*meals[i][2],0)}
+ items.querySelectorAll('.item').forEach((el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{cart[i]=Math.max(0,cart[i]+(j?1:-1));el.querySelector('span').textContent=cart[i];total()}));total()
+}
+function barber(){
+ choice.innerHTML='<label>Barber <select><option>Alex</option><option>Sam</option></select></label><label>Choose a service <select><option>Classic cut · $25</option><option>Skin fade · $32</option><option>Beard trim · $12</option></select></label>';
+ items.innerHTML='<div class="item">Choose a time for Saturday</div>'+['10:00','11:30','13:00','15:30'].map(t=>'<button aria-pressed="false">'+t+'</button> ').join('');
+ let time='';function update(){result.textContent=time?choice.querySelector('select').value+' · '+choice.querySelectorAll('select')[1].value+' · Saturday at '+time+'. Preview only. No booking was made.':'Select a time to preview your appointment.'}
+ choice.onchange=update;items.querySelectorAll('button').forEach(b=>b.onclick=()=>{time=b.textContent;items.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));update()});update()
+}
+function homes(){
+ choice.innerHTML='<label>Min. bedrooms <select><option value="0">Any</option><option value="1">1</option><option value="2">2</option></select></label><label>Monthly rent <select><option value="2000">Up to $2,000</option><option value="1300">Up to $1,300</option><option value="900">Up to $900</option></select></label>';
+ const [beds,rent]=choice.querySelectorAll('select');
+ function filter(){const found=[['Garden studio',0,850],['Harbour loft',1,1250],['Cedar Court',2,1490],['Parkside flat',2,1790]].filter(([,b,r])=>b>=+beds.value&&r<=+rent.value);
+ items.innerHTML=found.map(([n,b,r])=>'<div class="item row"><b>'+n+'</b><span>'+(b?b+' bed':'Studio')+' · $'+r+'/mo</span><button data-home="'+n+'">Request viewing</button></div>').join('');result.textContent=found.length?found.length+' matching '+(found.length===1?'home':'homes'):'No matches. Try a higher budget or fewer bedrooms.'}items.onclick=e=>{if(e.target.dataset.home)result.textContent='Viewing request preview · '+e.target.dataset.home+' · No request sent.'};beds.onchange=rent.onchange=filter;filter()
+}
+function fashion(){
+ choice.innerHTML='<p>01 / The shell jacket<br>Vermilion · Relaxed fit · $145</p><label>Size <select><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><button class="btn">Add to bag +</button>';
+ const bag={};function paint(){
+ let sum=0;items.innerHTML=Object.keys(bag).map(k=>{sum+=bag[k];return '<div class="item row">Size '+k+' × '+bag[k]+'<button data-k="'+k+'">Remove one</button></div>'}).join('');
+ result.innerHTML='Bag · '+sum+' items · $'+sum*145+(sum?' <button>Checkout preview ↗</button>':'');
+ if(sum)result.querySelector('button').onclick=()=>{result.innerHTML='Order summary · '+sum+' × $145<br>Standard delivery · Free<br>Total $'+sum*145+'<br><button>Finish demo</button>';result.querySelector('button').onclick=()=>{Object.keys(bag).forEach(k=>delete bag[k]);paint();result.textContent='Demo complete. No payment or order was made.'}}
+ }
+ choice.querySelector('button').onclick=()=>{let k=choice.querySelector('select').value;bag[k]=(bag[k]||0)+1;paint()};items.onclick=e=>{let k=e.target.dataset.k;if(k){if(!--bag[k])delete bag[k];paint()}};paint()
+}
+function vital(){
+ choice.innerHTML='<p>I developed and managed The Vital Pup, a WordPress site for pet product reviews and buying guides.</p><h3>Start with the pet</h3><p>Someone looking for a bed may have a crate, a growing puppy or a long car trip in mind. I grouped products by needs like sleep, travel and mobility, then added a “Best for” line to each review card.</p><h3>Try the comparison</h3><p>This example recreates three choices from the site. What does your dog need?</p>';
+ const options=[['Crate','Barker Beds OrthoLift Crate Bed','Extra cushioning inside a crate. Check the interior dimensions first.'],['Travel','Barker Beds Fold-N-Go','A folding bed for road trips and camping.'],['Growing puppy','Barker Beds Puppy Bundle','Two washable covers and a waterproof liner for frequent changes.']];
+ items.innerHTML=options.map(x=>'<button>'+x[0]+'</button> ').join('');
+ items.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{items.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));result.innerHTML='<b>'+options[i][1]+'</b><br>'+options[i][2]});items.querySelector('button').click();
+ result.insertAdjacentHTML('afterend','<div id="source"><h3>How readers judge a review</h3><p>The site explains trade-offs and affiliate links, and separates editorial scores from moderated community reviews.</p><a href="https://thevitalpup.shop/" target="_blank" rel="noopener">Visit The Vital Pup ↗</a><p><small>Illustrative artwork · recreated comparison</small></p></div>')
+}
+const projects=[
+ ['vital','The Vital Pup','WordPress / Product reviews','art dog','','#ffeedc','#093b32',vital],
+ ['field','FIELD/01','Fashion / Shop & checkout','art fashion','bold','#f3f1ed','#191919',fashion],
+ ['salt','Salt & Fig','Restaurant / Dinner & reservations','photo','','#fff1d8','#70211e',menu,'.25%'],
+ ['north','NORTH CUT','Barbershop / Appointment booking','photo','bold','#152421','#dbff75',barber,'50%'],
+ ['archway','Archway','Real estate / Rental search','photo','clean','#eff3fa','#243847',homes,'99.75%']
+];
+function picture(p){return '<div class="'+p[3]+'" style="--x:'+p[8]+'"></div><strong class="'+p[4]+'">'+p[1]+'</strong>'}
+q('.grid').innerHTML=projects.slice(1).map(p=>'<a class="card" href="#'+p[0]+'"><div class="scene">'+picture(p)+'</div><h3>'+p[2].split(' / ')[1]+'</h3><small>'+p[2].split(' / ')[0]+' · Open demo</small></a>').join('');
+const title=document.title;
+function route(){
+ let key=location.hash.slice(1),i=projects.findIndex(p=>p[0]===key),p=projects[i],was=q('#home').hidden;
+ q('#home').hidden=!!p;q('#project').hidden=!p;document.title=p?p[1]+' — Melnti Studio':title;
+ if(!p){if(was)requestAnimationFrame(()=>document.getElementById(key||'home')?.scrollIntoView({behavior:'instant'}));return}
+ q('#project').style.cssText='--bg:'+p[5]+';--fg:'+p[6];q('#type').textContent=i?'Demo · No transactions':'Case study';q('#visual').innerHTML=picture(p);q('#name').textContent=p[1];q('#genre').textContent=p[2];
+ q('#source')?.remove();choice.onchange=items.onclick=null;[items,choice,result].forEach(x=>x.replaceChildren());p[7]();
+ let next=projects[(i+1)%projects.length];q('#next').href='#'+next[0];q('#next').textContent='Next · '+next[1]+' →';q('#ask').onclick=()=>brief(i===1?2:0);window.scrollTo({top:0,behavior:'instant'})
+}
+window.onhashchange=route;route();
+q('#motion').onclick=function(){this.textContent=document.body.classList.toggle('still')?'Play motion':'Pause motion'};
 </script></body></html>
